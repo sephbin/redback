@@ -1,3 +1,4 @@
+extern alias SvgNet;
 using System;
 using System.Diagnostics;
 using System.Drawing.Imaging;
@@ -214,7 +215,7 @@ namespace Redback.Components.SVG
 
         private static void RenderWithSvgNet(string svgPath, string outputPath, int width, int height)
         {
-            var svgDoc = Svg.SvgDocument.Open(svgPath);
+            var svgDoc = SvgNet::Svg.SvgDocument.Open(svgPath);
             System.Drawing.Bitmap bmp;
             if (width <= 0 && height <= 0)
             {

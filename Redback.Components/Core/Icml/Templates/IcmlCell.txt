@@ -1,0 +1,11 @@
+<Cell Self="u34fi365i0" Name="{xPos}:{yPos}" RowSpan="{vMerge}" ColumnSpan="{hMerge}" CellType="{cellType}" ClipContentToTextCell="false"
+		AppliedCellStyle="CellStyle/Generated%3a{cellStyle}" AppliedCellStylePriority="2"
+		{borderString}
+		LeftEdgeStrokePriority="1" RightEdgeStrokePriority="1" TopEdgeStrokePriority="1" BottomEdgeStrokePriority="1" {fillString}>
+		<ParagraphStyleRange AppliedParagraphStyle="ParagraphStyle/Generated%3a{paragraphStyle}" {hAlignment}>
+		<CharacterStyleRange AppliedCharacterStyle="CharacterStyle/Generated%3a{characterStyle}">
+		<Content>{content}</Content>
+		</CharacterStyleRange>
+		</ParagraphStyleRange>
+		{extra}
+		</Cell>

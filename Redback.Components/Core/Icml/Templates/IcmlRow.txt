@@ -1,0 +1,1 @@
+<Row Self="u34fi365Row{yPos}" Name="{yPos}" ClipContentToTextCell="false" SingleRowHeight="{rowHeight}" MinimumHeight="{rowHeight}" />

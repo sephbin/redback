@@ -29,12 +29,24 @@
     <PackageReference Include="Microsoft.CSharp" Version="4.7.0" PrivateAssets="all" />
     <PackageReference Include="RhinoCommon" Version="8.21.*" ExcludeAssets="runtime" />
     <PackageReference Include="Grasshopper" Version="8.21.*" ExcludeAssets="runtime" />
-    <PackageReference Include="Svg" Version="3.4.7" />
+    <!-- Compile-only: Rhino 8 ships Microsoft.Web.WebView2.Core 1.0.1938.49 and loads it itself. Keep this version equal to Rhino's
+         and never copy our own copy next to the .gha, or two different versions fight inside Rhino / Revit. -->
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.1938.49" ExcludeAssets="runtime;native;build;buildTransitive" />
+    <PackageReference Include="Svg" Version="3.4.7" Aliases="SvgNet" />
+    <PackageReference Include="Svg.Skia" Version="3.7.0" />
     <PackageReference Include="System.Text.Json" Version="8.0.5" />
+    <PackageReference Include="YamlDotNet" Version="11.2.1" />
   </ItemGroup>
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\*" />
+    <!-- ICML text templates (copied verbatim from the original pyTableMaker) -->
+    <EmbeddedResource Include="Core\Icml\Templates\*.txt" LogicalName="Redback.Icml.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- xlsx reading (Import Excel) -->
+    <Reference Include="System.IO.Compression" />
   </ItemGroup>
 
   <ItemGroup>
@@ -67,8 +79,7 @@
 
   <!-- Kill any processes that lock the .gha before we try to copy it. -->
   <Target Name="KillGHLockers" BeforeTargets="CopyToGHLibraries">
-    <Exec Command="powershell -NonInteractive -Command &quot;Get-Process Rhino,compute.geometry -ErrorAction SilentlyContinue | Stop-Process -Force&quot;"
-          IgnoreExitCode="true" />
+    <Exec Command="powershell -NonInteractive -Command &quot;Get-Process Rhino,compute.geometry -ErrorAction SilentlyContinue | Stop-Process -Force&quot;" IgnoreExitCode="true" />
   </Target>
 
   <!-- Copy the built .gha to Grasshopper's Libraries folder so GH discovers the components on next launch. -->
@@ -83,6 +94,13 @@
       <_DepDlls Include="$(OutputPath)*.dll" Exclude="$(OutputPath)Redback.Components.dll" />
     </ItemGroup>
     <Copy SourceFiles="@(_DepDlls)" DestinationFolder="$(GHLibDir)" SkipUnchangedFiles="true" />
+    <!-- Native SkiaSharp/HarfBuzz (Convert SVG to PDF): Rhino 8 is x64-only. Placed both beside the .gha
+         and in x64\ because SkiaSharp's loader probes either location depending on the runtime. -->
+    <ItemGroup>
+      <_NativeX64 Include="$(OutputPath)x64\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_NativeX64)" DestinationFolder="$(GHLibDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_NativeX64)" DestinationFolder="$(GHLibDir)x64\" SkipUnchangedFiles="true" />
     <Message Importance="high" Text="--- Copied to $(GHLibDir)Redback.Components.gha ---" />
   </Target>
 
@@ -114,11 +132,13 @@
       <_YakDlls Include="$(OutputPath)*.dll" />
     </ItemGroup>
     <Copy SourceFiles="@(_YakDlls)" DestinationFolder="$(YakDir)" SkipUnchangedFiles="true" />
-    <Exec Command="&quot;$(YakExe)&quot; build"
-          WorkingDirectory="$(YakDir)"
-          Condition="Exists('$(YakExe)')" />
-    <Warning Text="Yak.exe not found at $(YakExe) — skipping .yak package build."
-             Condition="!Exists('$(YakExe)')" />
+    <ItemGroup>
+      <_YakNative Include="$(OutputPath)x64\*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_YakNative)" DestinationFolder="$(YakDir)" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_YakNative)" DestinationFolder="$(YakDir)x64\" SkipUnchangedFiles="true" />
+    <Exec Command="&quot;$(YakExe)&quot; build" WorkingDirectory="$(YakDir)" Condition="Exists('$(YakExe)')" />
+    <Warning Text="Yak.exe not found at $(YakExe) — skipping .yak package build." Condition="!Exists('$(YakExe)')" />
     <MakeDir Directories="$(YakArchiveDir)" />
     <ItemGroup>
       <_BuiltYak Include="$(YakDir)*.yak" />
@@ -143,9 +163,7 @@
       <_VLines Include="  &lt;/PropertyGroup&gt;" />
       <_VLines Include="&lt;/Project&gt;" />
     </ItemGroup>
-    <WriteLinesToFile File="$(MSBuildProjectDirectory)\BuildVersion.props"
-                      Lines="@(_VLines)"
-                      Overwrite="true" />
+    <WriteLinesToFile File="$(MSBuildProjectDirectory)\BuildVersion.props" Lines="@(_VLines)" Overwrite="true" />
     <Message Importance="high" Text="--- Build complete. Next version: $(VersionMajor).$(VersionMinor).$(NextPatch) (build $(NextCounter)) ---" />
   </Target>
 

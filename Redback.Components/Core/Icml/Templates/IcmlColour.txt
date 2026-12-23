@@ -1,0 +1,1 @@
+		<Color Self="Color/{id}" Model="Process" Space="RGB" ColorValue="{codeString}" ColorOverride="Normal" ConvertToHsb="false" AlternateSpace="NoAlternateColor" AlternateColorValue="" Name="$ID/" ColorEditable="true" ColorRemovable="true" Visible="false" SwatchCreatorID="7937" SwatchColorGroupReference="n" />

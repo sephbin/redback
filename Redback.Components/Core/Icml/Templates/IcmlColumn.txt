@@ -1,0 +1,1 @@
+<Column Self="u570i5a61Column{xPos}" Name="{xPos}" ClipContentToTextCell="false" SingleColumnWidth="{columnWidth}" />

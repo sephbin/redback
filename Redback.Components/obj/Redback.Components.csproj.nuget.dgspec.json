@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\mydev\\redback\\Redback.Components\\Redback.Components.csproj": {}
+    "C:\\Users\\Andrew.Butler\\source\\repos\\redback\\Redback.Components\\Redback.Components.csproj": {}
   },
   "projects": {
-    "E:\\mydev\\redback\\Redback.Components\\Redback.Components.csproj": {
-      "version": "0.5.92",
+    "C:\\Users\\Andrew.Butler\\source\\repos\\redback\\Redback.Components\\Redback.Components.csproj": {
+      "version": "0.5.127",
       "restore": {
-        "projectUniqueName": "E:\\mydev\\redback\\Redback.Components\\Redback.Components.csproj",
+        "projectUniqueName": "C:\\Users\\Andrew.Butler\\source\\repos\\redback\\Redback.Components\\Redback.Components.csproj",
         "projectName": "Redback.Components",
-        "projectPath": "E:\\mydev\\redback\\Redback.Components\\Redback.Components.csproj",
+        "projectPath": "C:\\Users\\Andrew.Butler\\source\\repos\\redback\\Redback.Components\\Redback.Components.csproj",
         "packagesPath": "C:\\Users\\Andrew.Butler\\.nuget\\packages\\",
-        "outputPath": "E:\\mydev\\redback\\Redback.Components\\obj\\",
+        "outputPath": "C:\\Users\\Andrew.Butler\\source\\repos\\redback\\Redback.Components\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -62,6 +62,11 @@
               "target": "Package",
               "version": "[4.7.0, )"
             },
+            "Microsoft.Web.WebView2": {
+              "include": "Compile, ContentFiles, Analyzers",
+              "target": "Package",
+              "version": "[1.0.1938.49, )"
+            },
             "RhinoCommon": {
               "include": "Compile, Build, Native, ContentFiles, Analyzers, BuildTransitive",
               "target": "Package",
@@ -69,11 +74,20 @@
             },
             "Svg": {
               "target": "Package",
-              "version": "[3.4.7, )"
+              "version": "[3.4.7, )",
+              "aliases": "SvgNet"
+            },
+            "Svg.Skia": {
+              "target": "Package",
+              "version": "[3.7.0, )"
             },
             "System.Text.Json": {
               "target": "Package",
               "version": "[8.0.5, )"
+            },
+            "YamlDotNet": {
+              "target": "Package",
+              "version": "[11.2.1, )"
             }
           },
           "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.401\\RuntimeIdentifierGraph.json"
